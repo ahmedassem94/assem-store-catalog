@@ -80,9 +80,9 @@ section{padding:64px 0}
 .hero-visual figcaption{font-size:14px;line-height:20px;font-weight:500;color:var(--muted);text-align:center;padding:8px 4px 4px}
 .trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .trust span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;line-height:20px;font-weight:500}
-.tagline{padding:64px 0;text-align:center}
+.tagline{padding:20px 0;text-align:center}
 .tagline p{max-width:680px;margin:0 auto;font-size:36px;line-height:40px;font-weight:600;text-wrap:balance}
-.tag-word{opacity:0.3;transition:opacity 500ms var(--ease)}
+.tag-word{opacity:1}
 .tag-word.on{opacity:1}
 .sec-head{max-width:680px;margin-bottom:32px}
 .sec-head h2{margin-bottom:12px}
@@ -143,7 +143,7 @@ details p{color:var(--muted);margin-top:8px}
 footer{padding:48px 0 64px;text-align:center;color:var(--muted)}
 footer .soc{display:flex;gap:12px;justify-content:center;margin:16px 0;flex-wrap:wrap}
 footer .soc a{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;line-height:20px;font-weight:600;color:var(--ink)}
-.reveal{opacity:0;transform:translateY(32px);transition:opacity 700ms var(--ease),transform 700ms var(--ease)}
+.reveal{opacity:1;transform:none}
 .reveal.visible{opacity:1;transform:translateY(0)}
 @media(max-width:720px){
 .hero-grid{grid-template-columns:1fr;gap:32px}
@@ -171,8 +171,8 @@ html{scroll-behavior:auto}
 <img src="https://ahmedassem94.github.io/assem-store-catalog/images/logo.jpg" alt="Assem Store">
 <div><div class="nname">Assem Store</div><div class="nsub">ملابس رياضية رجالي</div></div>
 <nav class="links" aria-label="أقسام الصفحة">
-<a href="#combo" aria-current="page">كومبو الشتا</a>
-<a href="#slippers">السليبرات</a>
+<a href="#slippers" aria-current="page">السليبرات</a>
+<a href="#combo">كومبو الشتا</a>
 <a href="#tracks">التراك سوت</a>
 <a href="#bags">الشنط</a>
 <a href="#faq">الأسئلة الشائعة</a>
@@ -201,7 +201,50 @@ html{scroll-behavior:auto}
 <section class="tagline reveal" aria-label="وعد المتجر">
 <p id="tagline">خامة مستوردة، وسعر واضح، وتعاين قبل ما تدفع. ده وعدنا في كل طلب.</p>
 </section>
-
+<section id="slippers" class="reveal">
+<div class="wrap">
+<div class="sec-head"><h2 class="heading-2">السليبرات</h2><p class="body-2">23 موديل، 950 جنيه بدل 1200. اختار المقاس ودوس اطلب، والمقاس بيتبعت مع رسالة الواتساب.</p></div>
+<div class="grid" id="slipGrid"></div>
+<div class="grid" id="slipMore" hidden style="margin-top:16px"></div>
+<button class="morebtn" id="slipMoreBtn" type="button">شوف كل الموديلات</button>
+</div>
+</section>
+<section id="combo" class="reveal">
+<div class="wrap">
+<div class="bundle">
+<h2 class="heading-3">كومبو الشتا</h2>
+<p class="body-2" style="margin-top:12px"><span class="bprice">كومبو الشتا بـ 2199 جنيه:</span> ترنج مع سليبر مع شراب هدية</p>
+<p class="body-5" style="margin-top:8px">لفترة محدودة. الشحن منفصل حسب المحافظة.</p>
+<div class="bimgs">
+<figure><img id="bTrackImg" src="https://ahmedassem94.github.io/assem-store-catalog/images/track-orange.jpg" alt="التراك سوت المختار"><figcaption>التراك سوت المختار</figcaption></figure>
+<figure><img id="bSlipImg" src="https://ahmedassem94.github.io/assem-store-catalog/images/slipper-blue.png" alt="السليبر المختار"><figcaption>السليبر المختار</figcaption></figure>
+</div>
+<div class="bgrid">
+<div><label for="bTrack">موديل التراك سوت</label><select id="bTrack"></select></div>
+<div><label for="bTrackSize">مقاس التراك سوت</label><select id="bTrackSize"></select></div>
+<div><label for="bSlip">موديل السليبر</label><select id="bSlip"></select></div>
+<div><label for="bSlipSize">مقاس السليبر</label><select id="bSlipSize"></select></div>
+</div>
+<div class="hint" id="bHint"></div>
+<button class="order button-md" id="bOrder" type="button" style="margin-top:16px">اطلب كومبو الشتا واتساب، 2199 جنيه</button>
+<p class="caption-2" style="margin-top:12px">عايز تشوف صور كل الموديلات وانت بتختار؟ السليبرات فوق، والتراك سوت تحت.</p>
+</div>
+</div>
+</section>
+<section id="tracks" class="reveal">
+<div class="wrap">
+<div class="sec-head"><h2 class="heading-2">التراك سوت</h2><p class="body-2">12 موديل، 1299 جنيه بدل 1850. خامة غطس مستورد معالج ضد الوبرة والانكماش. مقاسات من S لحد 3XL.</p></div>
+<div class="grid" id="trackGrid"></div>
+<div class="grid" id="trackMore" hidden style="margin-top:16px"></div>
+<button class="morebtn" id="trackMoreBtn" type="button">شوف كل الموديلات</button>
+</div>
+</section>
+<section id="bags" class="reveal">
+<div class="wrap">
+<div class="sec-head"><h2 class="heading-2">الشنط</h2><p class="body-2">شنطة MB بذراعين، مثالية للنادي والتمرين والجامعة والدروس والسفر، بمساحة واسعة تتسع لكل احتياجاتك اليومية، وتعطي مظهر أنيق ومميز. السادة 650 بدل 850، واللي فيها نجوم 500 بدل 750، لفترة محدودة.</p></div>
+<div class="grid" id="bagGrid"></div>
+</div>
+</section>
 <section class="reveal">
 <div class="wrap">
 <div class="sec-head"><h2 class="heading-2">بتشتري أونلاين وخايف من المفاجآت؟</h2><p class="body-2">الخامة تطلع غير الصورة، أو المقاس يطلع غلط، أو تدفع الأول وبعدين تكتشف. هنا الطلب ماشي بالعكس: تشوف الأول، وتدفع الباقي بعد المعاينة.</p></div>
@@ -225,50 +268,7 @@ html{scroll-behavior:auto}
 </div>
 </div>
 </section>
-<section id="combo" class="reveal">
-<div class="wrap">
-<div class="bundle">
-<h2 class="heading-3">عرض البلاك فرايداي، كومبو الشتا</h2>
-<p class="body-2" style="margin-top:12px"><span class="bprice">كومبو الشتا بـ 2199 جنيه:</span> ترنج مع سليبر مع شراب هدية</p>
-<p class="body-5" style="margin-top:8px">العرض ساري لحد 30 نوفمبر. الشحن منفصل حسب المحافظة.</p>
-<div class="bimgs">
-<figure><img id="bTrackImg" src="https://ahmedassem94.github.io/assem-store-catalog/images/track-orange.jpg" alt="التراك سوت المختار"><figcaption>التراك سوت المختار</figcaption></figure>
-<figure><img id="bSlipImg" src="https://ahmedassem94.github.io/assem-store-catalog/images/slipper-blue.png" alt="السليبر المختار"><figcaption>السليبر المختار</figcaption></figure>
-</div>
-<div class="bgrid">
-<div><label for="bTrack">موديل التراك سوت</label><select id="bTrack"></select></div>
-<div><label for="bTrackSize">مقاس التراك سوت</label><select id="bTrackSize"></select></div>
-<div><label for="bSlip">موديل السليبر</label><select id="bSlip"></select></div>
-<div><label for="bSlipSize">مقاس السليبر</label><select id="bSlipSize"></select></div>
-</div>
-<div class="hint" id="bHint"></div>
-<button class="order button-md" id="bOrder" type="button" style="margin-top:16px">اطلب كومبو الشتا واتساب، 2199 جنيه</button>
-<p class="caption-2" style="margin-top:12px">عايز تشوف صور كل الموديلات وانت بتختار؟ انزل لقسم السليبرات والتراك سوت تحت.</p>
-</div>
-</div>
-</section>
-<section id="slippers" class="reveal">
-<div class="wrap">
-<div class="sec-head"><h2 class="heading-2">السليبرات</h2><p class="body-2">23 موديل، 950 جنيه بدل 1200. اختار المقاس ودوس اطلب، والمقاس بيتبعت مع رسالة الواتساب.</p></div>
-<div class="grid" id="slipGrid"></div>
-<div class="grid" id="slipMore" hidden style="margin-top:16px"></div>
-<button class="morebtn" id="slipMoreBtn" type="button">شوف كل الموديلات</button>
-</div>
-</section>
-<section id="tracks" class="reveal">
-<div class="wrap">
-<div class="sec-head"><h2 class="heading-2">التراك سوت</h2><p class="body-2">12 موديل، 1299 جنيه بدل 1850. خامة غطس مستورد معالج ضد الوبرة والانكماش. مقاسات من S لحد 3XL.</p></div>
-<div class="grid" id="trackGrid"></div>
-<div class="grid" id="trackMore" hidden style="margin-top:16px"></div>
-<button class="morebtn" id="trackMoreBtn" type="button">شوف كل الموديلات</button>
-</div>
-</section>
-<section id="bags" class="reveal">
-<div class="wrap">
-<div class="sec-head"><h2 class="heading-2">الشنط</h2><p class="body-2">شنطة MB بذراعين، مثالية للنادي والتمرين والجامعة والدروس والسفر، بمساحة واسعة تتسع لكل احتياجاتك اليومية، وتعطي مظهر أنيق ومميز. السادة 650 بدل 850، واللي فيها نجوم 500 بدل 750، لفترة محدودة.</p></div>
-<div class="grid" id="bagGrid"></div>
-</div>
-</section>
+
 <section class="reveal">
 <div class="wrap">
 <div class="sec-head"><h2 class="heading-2">إزاي تطلب؟</h2><p class="body-2">تلات خطوات بس، وطلبك محجوز.</p></div>
@@ -299,7 +299,7 @@ html{scroll-behavior:auto}
 <details><summary>الدفع إزاي؟</summary><p class="body-3">عربون بسيط بـ InstaPay أو محفظة على 01149194367 للحجز، والباقي عند الاستلام بعد المعاينة.</p></details>
 <details><summary>أقدر أعاين قبل ما أدفع؟</summary><p class="body-3">أيوه، تقدر تعاين المنتج قبل ما تدفع الباقي عند الاستلام.</p></details>
 <details><summary>الشحن بكام وبيوصل في قد إيه؟</summary><p class="body-3">الشحن منفصل عن سعر المنتج حسب المحافظة، من 100 لحد 170 جنيه، والتوصيل في يومين لتلاتة أيام بحد أقصى. التفاصيل في جدول الشحن تحت.</p></details>
-<details><summary>الكومبو فيه إيه؟</summary><p class="body-3">ترنج مع سليبر مع شراب هدية بـ 2199 جنيه، والعرض ساري لحد 30 نوفمبر.</p></details>
+<details><summary>الكومبو فيه إيه؟</summary><p class="body-3">ترنج مع سليبر مع شراب هدية بـ 2199 جنيه، لفترة محدودة.</p></details>
 <details><summary>إزاي أطلب؟</summary><p class="body-3">اختار الموديل والمقاس من الصفحة دي ودوس اطلب واتساب، واكتب عنوانك بالتفصيل في الرسالة.</p></details>
 </div>
 </section>
