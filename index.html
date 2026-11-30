@@ -135,7 +135,6 @@ section{padding:64px 0}
 footer .flegal{display:flex;gap:16px;justify-content:center;margin:16px 0;flex-wrap:wrap}
 footer .flegal a{color:var(--ink);font-weight:600;text-decoration:underline}
 footer .fdesc{max-width:560px;margin:8px auto 0}
-.morebtn{display:block;margin:24px auto 0;background:#fff;border:1px solid var(--orange);color:var(--orange-d);font-weight:600;font-size:16px;line-height:24px;padding:12px 32px;border-radius:999px}
 .ship{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .ship td{padding:12px 16px;border-bottom:1px solid var(--line);font-size:16px;line-height:24px}
 .ship tr:last-child td{border-bottom:none}
@@ -213,8 +212,6 @@ html{scroll-behavior:auto}
 <div class="wrap">
 <div class="sec-head"><h2 class="heading-2">السليبرات</h2><p class="body-2">23 موديل، 950 جنيه بدل 1200. اختار المقاس ودوس اطلب، والمقاس بيتبعت مع رسالة الواتساب.</p></div>
 <div class="grid" id="slipGrid"></div>
-<div class="grid" id="slipMore" hidden style="margin-top:16px"></div>
-<button class="morebtn" id="slipMoreBtn" type="button">شوف كل الموديلات</button>
 </div>
 </section>
 <section id="combo" class="reveal">
@@ -243,8 +240,6 @@ html{scroll-behavior:auto}
 <div class="wrap">
 <div class="sec-head"><h2 class="heading-2">التراك سوت</h2><p class="body-2">12 موديل، 1299 جنيه بدل 1850. خامة غطس مستورد معالج ضد الوبرة والانكماش. مقاسات من S لحد 3XL.</p></div>
 <div class="grid" id="trackGrid"></div>
-<div class="grid" id="trackMore" hidden style="margin-top:16px"></div>
-<button class="morebtn" id="trackMoreBtn" type="button">شوف كل الموديلات</button>
 </div>
 </section>
 <section id="bags" class="reveal">
@@ -427,11 +422,8 @@ function shareProduct(p, btn){
 }
 function fallbackCopy(text){ var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(e){} document.body.removeChild(ta); }
 const tg = document.getElementById("trackGrid"), sg = document.getElementById("slipGrid");
-const tgMore = document.getElementById("trackMore"), sgMore = document.getElementById("slipMore");
-TRACKS.forEach(function(p,i){ (i < 4 ? tg : tgMore).appendChild(card(p, "t" + i)); });
-SLIPPERS.forEach(function(p,i){ (i < 4 ? sg : sgMore).appendChild(card(p, "s" + i)); });
-function wireMore(btnId, grid){ const b = document.getElementById(btnId); b.addEventListener("click", function(){ grid.hidden = false; b.style.display = "none"; }); }
-wireMore("trackMoreBtn", tgMore); wireMore("slipMoreBtn", sgMore);
+TRACKS.forEach(function(p,i){ tg.appendChild(card(p, "t" + i)); });
+SLIPPERS.forEach(function(p,i){ sg.appendChild(card(p, "s" + i)); });
 function bagCard(p){
   const save = p.old - p.price;
   const pct = Math.round((1 - p.price / p.old) * 100);
@@ -470,8 +462,6 @@ function openHash(){
   if(!el) return;
   var target = el;
   if(h === "#combo"){ var b = el.querySelector(".bundle"); if(b) target = b; }
-  var more = el.closest ? el.closest("#slipMore, #trackMore") : null;
-  if(more){ more.hidden = false; var btn = more.id === "slipMore" ? document.getElementById("slipMoreBtn") : document.getElementById("trackMoreBtn"); if(btn) btn.style.display = "none"; }
   el.scrollIntoView({behavior:"smooth", block:"center"});
   target.classList.add("hl");
   setTimeout(function(){ target.classList.remove("hl"); }, 4000);
