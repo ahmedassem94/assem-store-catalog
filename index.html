@@ -119,7 +119,7 @@ section{padding:64px 0}
 .price{font-size:20px;line-height:28px;font-weight:600;color:var(--orange-d)}
 .old{color:var(--muted);text-decoration:line-through;font-size:14px;line-height:20px}
 .sizes{display:flex;flex-wrap:wrap;gap:8px}
-.sizes button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;font-size:14px;line-height:20px;font-weight:600;transition:background-color 300ms var(--ease),border-color 300ms var(--ease)}
+.sizes button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 14px;font-size:14px;line-height:20px;font-weight:600;transition:background-color 300ms var(--ease),border-color 300ms var(--ease)}
 .sizes button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .sizes button.sel{border-color:var(--orange);background:#FFF7ED;color:var(--orange-d)}
 .hint{font-size:12px;line-height:16px;font-weight:500;color:var(--red);min-height:16px}
@@ -127,6 +127,14 @@ section{padding:64px 0}
 .order:hover{background:var(--green-d)}
 .order:active{transform:scale(0.98)}
 .order:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.share{display:block;width:100%;margin-top:8px;background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:14px;line-height:20px;padding:10px;border-radius:12px}
+.share:hover{border-color:var(--orange);color:var(--orange-d)}
+.pcard.hl,.bundle.hl{outline:3px solid var(--orange);outline-offset:2px;box-shadow:0 0 0 6px #FFF7ED}
+.wa-float{position:fixed;bottom:20px;left:20px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.wa-float svg{width:32px;height:32px}
+footer .flegal{display:flex;gap:16px;justify-content:center;margin:16px 0;flex-wrap:wrap}
+footer .flegal a{color:var(--ink);font-weight:600;text-decoration:underline}
+footer .fdesc{max-width:560px;margin:8px auto 0}
 .morebtn{display:block;margin:24px auto 0;background:#fff;border:1px solid var(--orange);color:var(--orange-d);font-weight:600;font-size:16px;line-height:24px;padding:12px 32px;border-radius:999px}
 .ship{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .ship td{padding:12px 16px;border-bottom:1px solid var(--line);font-size:16px;line-height:24px}
@@ -226,7 +234,7 @@ html{scroll-behavior:auto}
 <div><label for="bSlipSize">مقاس السليبر</label><select id="bSlipSize"></select></div>
 </div>
 <div class="hint" id="bHint"></div>
-<button class="order button-md" id="bOrder" type="button" style="margin-top:16px">اطلب كومبو الشتا واتساب، 2199 جنيه</button>
+<button class="order button-md" id="bOrder" type="button" style="margin-top:16px">اطلب الآن — كومبو الشتا، 2199 جنيه</button>
 <p class="caption-2" style="margin-top:12px">عايز تشوف صور كل الموديلات وانت بتختار؟ السليبرات فوق، والتراك سوت تحت.</p>
 </div>
 </div>
@@ -327,15 +335,15 @@ html{scroll-behavior:auto}
 <footer>
 <div class="wrap">
 <div style="font-weight:700;font-size:18px;line-height:28px;color:var(--ink)">Assem Store</div>
-<div class="body-5" style="margin-top:8px">للطلب واتساب 01149194367</div>
+<p class="body-5 fdesc">سليبر وتراك سوت وشنط رجالي — خامة مستوردة، سعر واضح بالجنيه، والمعاينة قبل الدفع. اطلب على واتساب واستلم في يومين لتلاتة أيام.</p>
 <div class="soc">
 <a href="https://www.facebook.com/profile.php?id=61579006646014">فيسبوك</a>
 <a href="https://www.instagram.com/assemstore00">انستجرام</a>
 <a href="https://www.tiktok.com/@assemstore63">تيك توك</a>
 <a href="https://wa.me/201149194367">واتساب</a>
 </div>
-<div class="caption-2">سياسة الخصوصية والشروط: {{سياسة الخصوصية}} {{الشروط}}</div>
-<div class="caption-2" style="margin-top:8px">© Assem Store، كل الأسعار بالجنيه المصري وتشمل العرض الحالي</div>
+<div class="flegal body-5"><a href="privacy.html">سياسة الخصوصية</a><a href="https://wa.me/201149194367">تواصل واتساب</a></div>
+<div class="caption-2">© 2026 Assem Store — جميع الحقوق محفوظة. كل الأسعار بالجنيه المصري.</div>
 </div>
 </footer>
 <script>
@@ -391,18 +399,33 @@ const BAGS = [
 {name:"شنطة نجوم بني × بني", price:500, old:750, desc:"شنطة بذراعين فيها نجوم، مثالية للنادي والتمرين والجامعة والدروس والسفر، بمساحة واسعة تتسع لكل احتياجاتك اليومية، وتعطي مظهر أنيق ومميز", img:IMG+"bags/bag-stars-brown-brown.jpg"}
 ];
 const WA = "https://wa.me/201149194367?text=";
+const SITE = "https://ahmedassem94.github.io/assem-store-catalog/";
+function slugOf(p){ return p.img.split("/").pop().replace(/\.[^.]+$/, ""); }
+function productLink(p){ return SITE + "#p-" + slugOf(p); }
+function orderMsg(p, size){ return "عايز أطلب: " + p.name + "\nالمقاس: " + size + "\nالسعر: " + p.price + " جنيه\nرابط المنتج: " + productLink(p) + "\nوهكتب عنواني بالتفصيل هنا:"; }
+function bagMsg(p){ return "عايز أطلب: " + p.name + "\nالسعر: " + p.price + " جنيه\nرابط المنتج: " + productLink(p) + "\nوهكتب عنواني بالتفصيل هنا:"; }
+function comboMsg(t, ts, s, ss){ return "عايز أطلب كومبو الشتا (2199 جنيه):\nتراك سوت: " + t.name + "، مقاس " + ts + "\nسليبر: " + s.name + "، مقاس " + ss + "\nمع شراب هدية\nرابط العرض: " + SITE + "#combo\nوهكتب عنواني بالتفصيل هنا:"; }
 const chosen = {};
 function waOpen(msg){ window.location.href = WA + encodeURIComponent(msg); }
 function card(p, key){
   const save = p.old - p.price;
   const pct = Math.round((1 - p.price / p.old) * 100);
-  const el = document.createElement("div"); el.className = "pcard";
-  el.innerHTML = '<div class="pimg"><img loading="lazy" src="' + p.img + '" alt="' + p.name + '"><div class="badges"><span class="bdg save">وفّر ' + save + '</span><span class="bdg off">خصم ' + pct + '%</span></div></div><div class="pbody"><div class="pname">' + p.name + '</div>' + (p.desc ? '<div class="pdesc">' + p.desc + '</div>' : '') + '<div class="priceline"><span class="price">' + p.price + ' جنيه</span><span class="old">بدل ' + p.old + '</span></div><div class="sizes">' + p.sizes.map(function(s){ return '<button type="button" data-s="' + s + '">' + s + '</button>'; }).join("") + '</div><div class="hint"></div><button class="order" type="button">اطلب واتساب، ' + p.price + ' جنيه</button></div>';
+  const el = document.createElement("div"); el.className = "pcard"; el.id = "p-" + slugOf(p);
+  el.innerHTML = '<div class="pimg"><img loading="lazy" src="' + p.img + '" alt="' + p.name + '"><div class="badges"><span class="bdg save">وفّر ' + save + '</span><span class="bdg off">خصم ' + pct + '%</span></div></div><div class="pbody"><div class="pname">' + p.name + '</div>' + (p.desc ? '<div class="pdesc">' + p.desc + '</div>' : '') + '<div class="priceline"><span class="price">' + p.price + ' جنيه</span><span class="old">بدل ' + p.old + '</span></div><div class="sizes">' + p.sizes.map(function(s){ return '<button type="button" data-s="' + s + '">' + s + '</button>'; }).join("") + '</div><div class="hint"></div><button class="order" type="button">اطلب الآن — ' + p.price + ' جنيه</button><button class="share" type="button">مشاركة المنتج</button></div>';
   const hint = el.querySelector(".hint");
   el.querySelectorAll(".sizes button").forEach(function(b){ b.addEventListener("click", function(){ el.querySelectorAll(".sizes button").forEach(function(x){ x.classList.remove("sel"); }); b.classList.add("sel"); chosen[key] = b.dataset.s; hint.textContent = ""; }); });
-  el.querySelector(".order").addEventListener("click", function(){ if(!chosen[key]){ hint.textContent = "من فضلك اختار المقاس الأول عشان يوصلك في رسالة الواتساب."; return; } waOpen("عايز أطلب: " + p.name + "\nالمقاس: " + chosen[key] + "\nالسعر: " + p.price + " جنيه\nوهكتب عنواني بالتفصيل هنا:"); });
+  el.querySelector(".order").addEventListener("click", function(){ if(!chosen[key]){ hint.textContent = "من فضلك اختار المقاس الأول عشان يوصلك في رسالة الواتساب."; return; } waOpen(orderMsg(p, chosen[key])); });
+  el.querySelector(".share").addEventListener("click", function(){ shareProduct(p, el.querySelector(".share")); });
   return el;
 }
+function shareProduct(p, btn){
+  const link = productLink(p);
+  const done = function(){ if(btn){ btn.textContent = "تم نسخ اللينك"; setTimeout(function(){ btn.textContent = "مشاركة المنتج"; }, 2000); } };
+  if(navigator.share){ navigator.share({title: p.name, text: p.name + " — " + p.price + " جنيه", url: link}).catch(function(){}); return; }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(link).then(done).catch(function(){ fallbackCopy(link); done(); }); return; }
+  fallbackCopy(link); done();
+}
+function fallbackCopy(text){ var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(e){} document.body.removeChild(ta); }
 const tg = document.getElementById("trackGrid"), sg = document.getElementById("slipGrid");
 const tgMore = document.getElementById("trackMore"), sgMore = document.getElementById("slipMore");
 TRACKS.forEach(function(p,i){ (i < 4 ? tg : tgMore).appendChild(card(p, "t" + i)); });
@@ -412,9 +435,10 @@ wireMore("trackMoreBtn", tgMore); wireMore("slipMoreBtn", sgMore);
 function bagCard(p){
   const save = p.old - p.price;
   const pct = Math.round((1 - p.price / p.old) * 100);
-  const el = document.createElement("div"); el.className = "pcard";
-  el.innerHTML = '<div class="pimg"><img loading="lazy" src="' + p.img + '" alt="' + p.name + '"><div class="badges"><span class="bdg save">وفّر ' + save + '</span><span class="bdg off">خصم ' + pct + '%</span></div></div><div class="pbody"><div class="pname">' + p.name + '</div><div class="pdesc">' + p.desc + '</div><div class="priceline"><span class="price">' + p.price + ' جنيه</span><span class="old">بدل ' + p.old + '</span></div><button class="order" type="button">اطلب واتساب، ' + p.price + ' جنيه</button></div>';
-  el.querySelector(".order").addEventListener("click", function(){ waOpen("عايز أطلب: " + p.name + "\nالسعر: " + p.price + " جنيه\nوهكتب عنواني بالتفصيل هنا:"); });
+  const el = document.createElement("div"); el.className = "pcard"; el.id = "p-" + slugOf(p);
+  el.innerHTML = '<div class="pimg"><img loading="lazy" src="' + p.img + '" alt="' + p.name + '"><div class="badges"><span class="bdg save">وفّر ' + save + '</span><span class="bdg off">خصم ' + pct + '%</span></div></div><div class="pbody"><div class="pname">' + p.name + '</div><div class="pdesc">' + p.desc + '</div><div class="priceline"><span class="price">' + p.price + ' جنيه</span><span class="old">بدل ' + p.old + '</span></div><button class="order" type="button">اطلب الآن — ' + p.price + ' جنيه</button><button class="share" type="button">مشاركة المنتج</button></div>';
+  el.querySelector(".order").addEventListener("click", function(){ waOpen(bagMsg(p)); });
+  el.querySelector(".share").addEventListener("click", function(){ shareProduct(p, el.querySelector(".share")); });
   return el;
 }
 const bg = document.getElementById("bagGrid");
@@ -425,7 +449,7 @@ SLIPPERS.forEach(function(p,i){ bS.add(new Option(p.name, i)); });
 function fillSizes(sel, sizes){ sel.innerHTML = ""; sizes.forEach(function(s){ sel.add(new Option(s, s)); }); }
 function syncBundle(){ const t = TRACKS[+bT.value], s = SLIPPERS[+bS.value]; bTI.src = t.img; bSI.src = s.img; fillSizes(bTS, t.sizes); fillSizes(bSS, s.sizes); }
 bT.addEventListener("change", syncBundle); bS.addEventListener("change", syncBundle); syncBundle();
-document.getElementById("bOrder").addEventListener("click", function(){ const t = TRACKS[+bT.value], s = SLIPPERS[+bS.value]; waOpen("عايز أطلب كومبو الشتا (2199 جنيه):\nتراك سوت: " + t.name + "، مقاس " + bTS.value + "\nسليبر: " + s.name + "، مقاس " + bSS.value + "\nمع شراب هدية\nوهكتب عنواني بالتفصيل هنا:"); });
+document.getElementById("bOrder").addEventListener("click", function(){ const t = TRACKS[+bT.value], s = SLIPPERS[+bS.value]; waOpen(comboMsg(t, bTS.value, s, bSS.value)); });
 // Tagline reveal, word by word
 const tag = document.getElementById("tagline");
 if(tag){
@@ -438,6 +462,23 @@ if(tag){
 // Scroll reveals, once
 const io = new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); } }); }, {threshold: 0.12});
 document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+// روابط المنتجات: #p-<slug> يفتح منتج محدد، و#combo يفتح الكومبو
+function openHash(){
+  var h = location.hash || "";
+  if(h.indexOf("#p-") !== 0 && h !== "#combo") return;
+  var el = document.querySelector(h);
+  if(!el) return;
+  var target = el;
+  if(h === "#combo"){ var b = el.querySelector(".bundle"); if(b) target = b; }
+  var more = el.closest ? el.closest("#slipMore, #trackMore") : null;
+  if(more){ more.hidden = false; var btn = more.id === "slipMore" ? document.getElementById("slipMoreBtn") : document.getElementById("trackMoreBtn"); if(btn) btn.style.display = "none"; }
+  el.scrollIntoView({behavior:"smooth", block:"center"});
+  target.classList.add("hl");
+  setTimeout(function(){ target.classList.remove("hl"); }, 4000);
+}
+window.addEventListener("hashchange", openHash);
+openHash();
 </script>
+<a class="wa-float" href="https://wa.me/201149194367?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20Assem%20Store" aria-label="تواصل واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 </body>
 </html>
