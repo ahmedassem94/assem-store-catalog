@@ -67,7 +67,7 @@ p{text-wrap:pretty}
 .btn-nav{margin-inline-start:auto;white-space:nowrap}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 section{padding:64px 0}
-.hero{padding:48px 0 64px}
+.hero{padding:48px 0 64px;background:linear-gradient(180deg,#FFF7ED 0%,#FAFAF9 100%)}
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .hero h1{max-width:680px;background:linear-gradient(90deg,#000000,#666666);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .sub{max-width:680px;color:var(--muted);margin-top:16px}
@@ -85,6 +85,7 @@ section{padding:64px 0}
 .tag-word{opacity:1}
 .tag-word.on{opacity:1}
 .sec-head{max-width:680px;margin-bottom:32px}
+.sec-head h2::before{content:"";display:block;width:40px;height:4px;background:var(--orange);border-radius:999px;margin-bottom:12px}
 .sec-head h2{margin-bottom:12px}
 .sec-head p{color:var(--muted)}
 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -105,9 +106,11 @@ section{padding:64px 0}
 .bgrid label{font-size:14px;line-height:20px;font-weight:600;display:block;margin-bottom:8px}
 .bgrid select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;line-height:24px;background:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.pcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform 300ms var(--ease),box-shadow 300ms var(--ease)}
+.pcard:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(28,25,23,.08)}
+.pcard:hover .pimg img{transform:scale(1.04)}
 .pimg{position:relative;aspect-ratio:1/1;background:#F5F5F4}
-.pimg img{width:100%;height:100%;object-fit:cover;border-radius:16px 16px 0 0}
+.pimg img{width:100%;height:100%;object-fit:cover;border-radius:16px 16px 0 0;transition:transform 500ms var(--ease)}
 .badges{position:absolute;top:12px;inset-inline-start:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .bdg{color:#fff;font-size:12px;line-height:16px;font-weight:600;border-radius:999px;padding:4px 12px}
 .bdg.save{background:var(--orange)}
@@ -168,6 +171,8 @@ section{padding:40px 0}
 @media(prefers-reduced-motion:reduce){
 .reveal{opacity:1;transform:none;transition:none}
 .tag-word{opacity:1;transition:none}
+.pcard,.pcard:hover{transform:none;box-shadow:none;transition:none}
+.pimg img{transition:none}
 html{scroll-behavior:auto}
 }
 </style>
