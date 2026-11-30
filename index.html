@@ -124,6 +124,9 @@ section{padding:64px 0}
 .price{font-size:20px;line-height:28px;font-weight:600;color:var(--orange-d)}
 .old{color:var(--muted);text-decoration:line-through;font-size:14px;line-height:20px}
 .sizes{display:flex;flex-wrap:wrap;gap:8px;min-height:92px;align-content:flex-start}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;line-height:20px;font-weight:600}
+.filters button.sel{border-color:var(--orange);background:#FFF7ED;color:var(--orange-d)}
 .sizes button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 14px;font-size:14px;line-height:20px;font-weight:600;transition:background-color 300ms var(--ease),border-color 300ms var(--ease)}
 .sizes button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .sizes button.sel{border-color:var(--orange);background:#FFF7ED;color:var(--orange-d)}
@@ -220,6 +223,7 @@ html{scroll-behavior:auto}
 <section id="slippers" class="reveal">
 <div class="wrap">
 <div class="sec-head"><h2 class="heading-2">السليبرات</h2><p class="body-2">23 موديل، 950 جنيه بدل 1200. اختار المقاس ودوس اطلب، والمقاس بيتبعت مع رسالة الواتساب.</p></div>
+<div class="filters" id="slipFilters" aria-label="فلترة السليبرات حسب المقاس"></div>
 <div class="grid" id="slipGrid"></div>
 </div>
 </section>
@@ -248,6 +252,7 @@ html{scroll-behavior:auto}
 <section id="tracks" class="reveal">
 <div class="wrap">
 <div class="sec-head"><h2 class="heading-2">التراك سوت</h2><p class="body-2">12 موديل، 1299 جنيه بدل 1850. خامة غطس مستورد معالج ضد الوبرة والانكماش. مقاسات من S لحد 3XL.</p></div>
+<div class="filters" id="trackFilters" aria-label="فلترة التراك سوت حسب المقاس"></div>
 <div class="grid" id="trackGrid"></div>
 </div>
 </section>
@@ -433,6 +438,24 @@ function fallbackCopy(text){ var ta = document.createElement("textarea"); ta.val
 const tg = document.getElementById("trackGrid"), sg = document.getElementById("slipGrid");
 TRACKS.forEach(function(p,i){ tg.appendChild(card(p, "t" + i)); });
 SLIPPERS.forEach(function(p,i){ sg.appendChild(card(p, "s" + i)); });
+function addFilters(barId, gridId, products, sizes){
+  const bar = document.getElementById(barId), grid = document.getElementById(gridId);
+  ["الكل"].concat(sizes).forEach(function(s){
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = s;
+    if(s === "الكل") b.classList.add("sel");
+    b.addEventListener("click", function(){
+      bar.querySelectorAll("button").forEach(function(x){ x.classList.remove("sel"); });
+      b.classList.add("sel");
+      Array.prototype.forEach.call(grid.children, function(cardEl, i){
+        cardEl.style.display = (s === "الكل" || products[i].sizes.indexOf(s) !== -1) ? "" : "none";
+      });
+    });
+    bar.appendChild(b);
+  });
+}
+addFilters("slipFilters", "slipGrid", SLIPPERS, ["36","37","38","39","40","41","42","43","44","45"]);
+addFilters("trackFilters", "trackGrid", TRACKS, ["S","M","L","XL","2XL","3XL"]);
 function bagCard(p){
   const save = p.old - p.price;
   const pct = Math.round((1 - p.price / p.old) * 100);
