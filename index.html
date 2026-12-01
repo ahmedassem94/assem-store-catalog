@@ -191,6 +191,7 @@ html{scroll-behavior:auto}
 <a href="#slippers" aria-current="page">السليبرات</a>
 <a href="#combo">كومبو الشتا</a>
 <a href="#tracks">التراك سوت</a>
+<a href="#tops">التوبات الرياضية</a>
 <a href="#bags">الشنط</a>
 <a href="#faq">الأسئلة الشائعة</a>
 </nav>
@@ -203,7 +204,7 @@ html{scroll-behavior:auto}
 <h1 class="heading-1">اختار ستايلك من Assem Store ❤️</h1>
 <p class="sub body-2">تشكيلة متنوعة من السليبرات والتراك سوت والشنط بموديلات ومقاسات مختلفة وأسعار واضحة.</p>
 <p class="sub body-2">اطلب بسهولة عبر واتساب، واحجز طلبك بالطريقة المناسبة ليك، مع إمكانية معاينة المنتج عند الاستلام قبل دفع باقي المبلغ.</p>
-<div class="prices">سليبر 950 بدل 1200 &nbsp;|&nbsp; تراك سوت 1299 بدل 1850</div>
+<div class="prices">سليبر 950 بدل 1200 &nbsp;|&nbsp; تراك سوت 1299 بدل 1850 &nbsp;|&nbsp; توب 750 بدل 850</div>
 <div class="cta-row">
 <a class="btn btn-wa button-lg" href="https://wa.me/201149194367?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20Assem%20Store">اطلب على واتساب</a>
 <a class="btn btn-sec button-lg" href="#tracks">شوف التراك سوت</a>
@@ -254,6 +255,13 @@ html{scroll-behavior:auto}
 <div class="sec-head"><h2 class="heading-2">التراك سوت</h2><p class="body-2">12 موديل، 1299 جنيه بدل 1850. خامة غطس مستورد معالج ضد الوبرة والانكماش. مقاسات من S لحد 3XL.</p></div>
 <div class="filters" id="trackFilters" aria-label="فلترة التراك سوت حسب المقاس"></div>
 <div class="grid" id="trackGrid"></div>
+</div>
+</section>
+<section id="tops" class="reveal">
+<div class="wrap">
+<div class="sec-head"><h2 class="heading-2">التوبات الرياضية</h2><p class="body-2">3 موديلات، 750 جنيه بدل 850. نص سوستة بس، مقاسات من S لحد 3XL.</p></div>
+<div class="filters" id="topFilters" aria-label="فلترة التوبات حسب المقاس"></div>
+<div class="grid" id="topGrid"></div>
 </div>
 </section>
 <section id="bags" class="reveal">
@@ -372,6 +380,11 @@ const TRACKS = [
 {name:"تراك سوت أحمر × أسود، سوستة بهودي", price:1299, old:1850, sizes:["S","M","L","XL","2XL","3XL"], desc:"سوستة بهودي، خامة غطس مستورد معالج ضد الوبرة والانكماش", img:IMG+"track2-red-hoodie.jpg"},
 {name:"تراك سوت أزرق × كحلي، سوستة بهودي", price:1299, old:1850, sizes:["S","M","L","XL","2XL","3XL"], desc:"سوستة بهودي، خامة غطس مستورد معالج ضد الوبرة والانكماش", img:IMG+"track2-bluenavy-hoodie.jpg"}
 ];
+const TOPS = [
+{name:"توب أزرق × أبيض، نص سوستة", price:750, old:850, sizes:["S","M","L","XL","2XL","3XL"], desc:"توب رياضي نص سوستة بس", img:IMG+"tops/top-blue.jpg"},
+{name:"توب أصفر × أسود، نص سوستة", price:750, old:850, sizes:["S","M","L","XL","2XL","3XL"], desc:"توب رياضي نص سوستة بس", img:IMG+"tops/top-yellow.jpg"},
+{name:"توب كحلي × أبيض، نص سوستة", price:750, old:850, sizes:["S","M","L","XL","2XL","3XL"], desc:"توب رياضي نص سوستة بس", img:IMG+"tops/top-navy.jpg"}
+];
 const SLIPPERS = [
 {name:"سليبر أزرق", price:950, old:1200, sizes:["40","41","42","43","44","45"], desc:"", img:IMG+"slipper-blue.png"},
 {name:"سليبر أحمر", price:950, old:1200, sizes:["40","41","42","43","44","45"], desc:"", img:IMG+"slipper-red.png"},
@@ -435,9 +448,10 @@ function shareProduct(p, btn){
   fallbackCopy(link); done();
 }
 function fallbackCopy(text){ var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(e){} document.body.removeChild(ta); }
-const tg = document.getElementById("trackGrid"), sg = document.getElementById("slipGrid");
+const tg = document.getElementById("trackGrid"), sg = document.getElementById("slipGrid"), pg = document.getElementById("topGrid");
 TRACKS.forEach(function(p,i){ tg.appendChild(card(p, "t" + i)); });
 SLIPPERS.forEach(function(p,i){ sg.appendChild(card(p, "s" + i)); });
+TOPS.forEach(function(p,i){ pg.appendChild(card(p, "p" + i)); });
 function addFilters(barId, gridId, products, sizes){
   const bar = document.getElementById(barId), grid = document.getElementById(gridId);
   ["الكل"].concat(sizes).forEach(function(s){
@@ -456,6 +470,7 @@ function addFilters(barId, gridId, products, sizes){
 }
 addFilters("slipFilters", "slipGrid", SLIPPERS, ["36","37","38","39","40","41","42","43","44","45"]);
 addFilters("trackFilters", "trackGrid", TRACKS, ["S","M","L","XL","2XL","3XL"]);
+addFilters("topFilters", "topGrid", TOPS, ["S","M","L","XL","2XL","3XL"]);
 function bagCard(p){
   const save = p.old - p.price;
   const pct = Math.round((1 - p.price / p.old) * 100);
