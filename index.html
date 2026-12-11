@@ -69,15 +69,19 @@ p{text-wrap:pretty}
 .btn-nav{margin-inline-start:auto;white-space:nowrap}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 section{padding:64px 0}
-.hero{padding:48px 0 64px;background:linear-gradient(180deg,#FFF7ED 0%,#FAFAF9 100%)}
+.hero{padding:56px 0 72px;background:radial-gradient(900px 420px at 85% -10%,#FFEDD5 0%,rgba(255,237,213,0) 60%),linear-gradient(180deg,#FFF7ED 0%,#FAFAF9 100%)}
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .hero h1{max-width:680px;background:linear-gradient(90deg,#000000,#666666);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .sub{max-width:680px;color:var(--muted);margin-top:16px}
 .hero .cta-row{display:flex;gap:12px;align-items:center;margin-top:24px;flex-wrap:wrap}
 .hero .proof{margin-top:16px;color:var(--muted)}
-.hero .prices{margin-top:16px;font-size:18px;line-height:28px;font-weight:600;color:var(--orange-d)}
+.hero .prices{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.hero .prices span{background:var(--surface);border:1px solid #FED7AA;color:var(--orange-d);border-radius:999px;padding:6px 14px;font-size:15px;line-height:24px;font-weight:600}
+.btn-shop{background:var(--orange);color:#fff;padding:12px 28px}
+.btn-shop:hover{background:var(--orange-d)}
+.hero .cta-row .btn{padding:12px 24px}
 .hero-visual{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.hero-visual figure{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px}
+.hero-visual figure{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:8px;box-shadow:0 16px 40px rgba(28,25,23,.10)}
 .hero-visual img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
 .hero-visual figcaption{font-size:14px;line-height:20px;font-weight:500;color:var(--muted);text-align:center;padding:8px 4px 4px}
 .trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
@@ -97,7 +101,7 @@ section{padding:64px 0}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
 .step .num{width:40px;height:40px;border-radius:999px;background:#FFF7ED;color:var(--orange-d);display:flex;align-items:center;justify-content:center;font-size:20px;line-height:28px;font-weight:600;margin-bottom:16px}
-.bundle{background:var(--surface);border:2px solid var(--orange);border-radius:24px;padding:32px}
+.bundle{background:linear-gradient(180deg,#FFF7ED,#fff 55%);border:2px solid var(--orange);border-radius:24px;padding:32px;box-shadow:0 16px 40px rgba(234,88,12,.12)}
 .bundle .bprice{font-size:30px;line-height:36px;font-weight:600;color:var(--orange-d)}
 .bundle .bold{color:var(--muted);text-decoration:line-through;font-size:18px;line-height:28px}
 .bimgs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
@@ -108,10 +112,10 @@ section{padding:64px 0}
 .bgrid label{font-size:14px;line-height:20px;font-weight:600;display:block;margin-bottom:8px}
 .bgrid select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;line-height:24px;background:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.pcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform 300ms var(--ease),box-shadow 300ms var(--ease)}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 2px 10px rgba(28,25,23,.04);overflow:hidden;display:flex;flex-direction:column;transition:transform 300ms var(--ease),box-shadow 300ms var(--ease)}
 .pcard:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(28,25,23,.08)}
 .pcard:hover .pimg img{transform:scale(1.04)}
-.pimg{position:relative;aspect-ratio:3/4;background:#F5F5F4}
+.pimg{position:relative;aspect-ratio:3/4;background:#fff}
 .pimg img{width:100%;height:100%;object-fit:cover;border-radius:16px 16px 0 0;transition:transform 500ms var(--ease)}
 .badges{position:absolute;top:12px;inset-inline-start:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .bdg{color:#fff;font-size:12px;line-height:16px;font-weight:600;border-radius:999px;padding:4px 12px}
@@ -170,6 +174,13 @@ footer .soc a{background:var(--surface);border:1px solid var(--line);border-radi
 .reveal{opacity:1;transform:none}
 .reveal.visible{opacity:1;transform:translateY(0)}
 @media(max-width:720px){
+.grid{grid-template-columns:repeat(2,1fr);gap:12px}
+.pbody{padding:12px}
+.pname{min-height:0;font-size:15px}
+.sizes{min-height:0}
+.sizes button{padding:8px 10px}
+.hero{padding:36px 0 48px}
+.hero .cta-row .btn{flex:1;padding:12px 10px}
 .hero-grid{grid-template-columns:1fr;gap:32px}
 .cards3,.steps,.proof-grid{grid-template-columns:1fr}
 .shots{columns:2}
@@ -216,17 +227,18 @@ html{scroll-behavior:auto}
 <h1 class="heading-1">اختار ستايلك من Assem Store ❤️</h1>
 <p class="sub body-2">تشكيلة متنوعة من السليبرات والتراك سوت والشنط بموديلات ومقاسات مختلفة وأسعار واضحة.</p>
 <p class="sub body-2">اطلب بسهولة عبر واتساب، واحجز طلبك بالطريقة المناسبة ليك، مع إمكانية معاينة المنتج عند الاستلام قبل دفع باقي المبلغ.</p>
-<div class="prices">سليبر 950 بدل 1200 &nbsp;|&nbsp; تراك سوت 1299 بدل 1850 &nbsp;|&nbsp; ترنج لحد 5XL بـ1500 بدل 1850 &nbsp;|&nbsp; توب ترنج 750 بدل 850 &nbsp;|&nbsp; جاكيت مبطن 1600 بدل 2000</div>
+<div class="prices"><span>سليبر 950 بدل 1200</span><span>تراك سوت 1299 بدل 1850</span><span>ترنج لحد 5XL بـ1500 بدل 1850</span><span>توب ترنج 750 بدل 850</span><span>جاكيت مبطن 1600 بدل 2000</span></div>
 <div class="cta-row">
+<a class="btn btn-shop button-lg" href="#slippers">تسوق دلوقتي</a>
+<a class="btn btn-sec button-lg" href="#combo">كومبو الشتا 2199</a>
 <a class="btn btn-wa button-lg" href="https://wa.me/201149194367?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20Assem%20Store">اطلب على واتساب</a>
-<a class="btn btn-sec button-lg" href="#tracks">شوف التراك سوت</a>
 </div>
 <p class="proof body-5">توصيل سريع ومضمون في يومين لتلاتة أيام بحد أقصى.</p>
 <div class="trust"><span>عربون حسب الاتفاق</span><span>تغليف جيد ومحكم</span></div>
 </div>
 <div class="hero-visual">
-<figure><img src="https://ahmedassem94.github.io/assem-store-catalog/images/slipper-blue.png" alt="سليبر أزرق"></figure>
-<figure><img src="https://ahmedassem94.github.io/assem-store-catalog/images/track-orange.jpg" alt="تراك سوت أورانج"></figure>
+<figure><img src="https://ahmedassem94.github.io/assem-store-catalog/images/slipper-blue.png" alt="سليبر أزرق"><figcaption>سليبر 950 بدل 1200</figcaption></figure>
+<figure><img src="https://ahmedassem94.github.io/assem-store-catalog/images/track-orange.jpg" alt="تراك سوت أورانج"><figcaption>تراك سوت 1299 بدل 1850</figcaption></figure>
 </div>
 </div>
 </section>
