@@ -188,7 +188,10 @@ footer .soc a{background:var(--surface);border:1px solid var(--line);border-radi
 .hero-grid{grid-template-columns:1fr;gap:32px}
 .cards3,.steps,.proof-grid{grid-template-columns:1fr}
 .shots{columns:2}
-.nav .links{display:none}
+ .nav{flex-wrap:wrap}
+.nav .links{display:flex;order:3;flex-basis:100%;margin:4px 0 2px;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.nav .links::-webkit-scrollbar{display:none}
+.nav .links a{white-space:nowrap;background:#FFF7ED;border:1px solid #FED7AA;border-radius:999px;padding:6px 14px;color:var(--ink);font-weight:600}
 .heading-1{font-size:30px;line-height:36px}
 .heading-2{font-size:30px;line-height:36px}
 .heading-3{font-size:24px;line-height:32px}
