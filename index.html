@@ -137,6 +137,11 @@ section{padding:64px 0}
 .order:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .share{display:block;width:100%;margin-top:8px;background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:14px;line-height:20px;padding:10px;border-radius:12px}
 .share:hover{border-color:var(--orange);color:var(--orange-d)}
+.cust{display:none;flex-direction:column;gap:8px;margin-top:4px}
+.cust.open{display:flex}
+.cust input,.cust textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;line-height:24px;background:#fff;color:var(--ink)}
+.cust textarea{resize:vertical;min-height:64px}
+.cust .opt{font-size:13px;color:var(--muted)}
 .pcard.hl,.bundle.hl{outline:3px solid var(--orange);outline-offset:2px;box-shadow:0 0 0 6px #FFF7ED}
 .wa-float{position:fixed;bottom:20px;left:20px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 .wa-float svg{width:32px;height:32px}
@@ -192,7 +197,7 @@ html{scroll-behavior:auto}
 <a href="#combo">كومبو الشتا</a>
 <a href="#tracks">التراك سوت</a>
 <a href="#tracks1500">ترنج لحد 5XL</a>
-<a href="#jacket">الجاكيت</a>
+<a href="#jacket">الجاكيت المبطن</a>
 <a href="#tops">توبات ترنج</a>
 <a href="#bags">الشنط</a>
 <a href="#faq">الأسئلة الشائعة</a>
@@ -246,6 +251,7 @@ html{scroll-behavior:auto}
 <div><label for="bSlip">موديل السليبر</label><select id="bSlip"></select></div>
 <div><label for="bSlipSize">مقاس السليبر</label><select id="bSlipSize"></select></div>
 </div>
+<div class="cust" id="bCust"></div>
 <div class="hint" id="bHint"></div>
 <button class="order button-md" id="bOrder" type="button" style="margin-top:16px">اطلب الآن — كومبو الشتا، 2199 جنيه</button>
 <p class="caption-2" style="margin-top:12px">عايز تشوف صور كل الموديلات وانت بتختار؟ السليبرات فوق، والتراك سوت تحت.</p>
@@ -268,7 +274,7 @@ html{scroll-behavior:auto}
 </section>
 <section id="jacket" class="reveal">
 <div class="wrap">
-<div class="sec-head"><h2 class="heading-2">الجاكيت المبطن</h2><p class="body-2">جاكيت مبطن مقاوم للمطر، 1600 جنيه بدل 2000. متاح أسود وكحلي، مقاسات من S لحد 5XL.</p></div>
+<div class="sec-head"><h2 class="heading-2">الجاكيت المبطن</h2><p class="body-2">جاكيت مبطن وتقيل ومقاوم للمطر، 1600 جنيه بدل 2000. متاح أسود وكحلي، مقاسات من S لحد 5XL.</p></div>
 <div class="filters" id="jacketFilters" aria-label="فلترة الجاكيت حسب المقاس"></div>
 <div class="grid" id="jacketGrid"></div>
 </div>
@@ -408,8 +414,8 @@ const TRACKS1500 = [
 {name:"تراك سوت أسود × رمادي", price:1500, old:1850, sizes:["S","M","L","XL","2XL","3XL","4XL","5XL"], desc:"سوستة كاملة بهودي، خامة غطس مستورد معالج ضد الوبرة والانكماش", img:IMG+"track1500-blackgrey.jpg"}
 ];
 const JACKETS = [
-{name:"جاكيت مبطن كحلي", price:1600, old:2000, sizes:["S","M","L","XL","2XL","3XL","4XL","5XL"], desc:"جاكيت مبطن مقاوم للمطر، سوستة كاملة بهودي", img:IMG+"jacket-navy.jpg"},
-{name:"جاكيت مبطن أسود", price:1600, old:2000, sizes:["S","M","L","XL","2XL","3XL","4XL","5XL"], desc:"جاكيت مبطن مقاوم للمطر، سوستة كاملة بهودي", img:IMG+"jacket-black.jpg"}
+{name:"جاكيت مبطن كحلي", price:1600, old:2000, sizes:["S","M","L","XL","2XL","3XL","4XL","5XL"], desc:"جاكيت مبطن وتقيل ومقاوم للمطر، سوستة كاملة بهودي", img:IMG+"jacket-navy.jpg"},
+{name:"جاكيت مبطن أسود", price:1600, old:2000, sizes:["S","M","L","XL","2XL","3XL","4XL","5XL"], desc:"جاكيت مبطن وتقيل ومقاوم للمطر، سوستة كاملة بهودي", img:IMG+"jacket-black.jpg"}
 ];
 const TOPS = [
 {name:"توب ترنج أزرق × أبيض، نص سوستة", price:750, old:850, sizes:["S","M","L","XL","2XL","3XL"], desc:"توب ترنج نص سوستة بس", img:IMG+"tops/top-blue.jpg"},
@@ -460,6 +466,22 @@ function bagMsg(p){ return "عايز أطلب: " + p.name + "\nالسعر: " + p
 function comboMsg(t, ts, s, ss){ return "عايز أطلب كومبو الشتا (2199 جنيه):\nتراك سوت: " + t.name + "، مقاس " + ts + "\nسليبر: " + s.name + "، مقاس " + ss + "\nمع شراب هدية\nرابط العرض: " + SITE + "#combo\nوهكتب عنواني بالتفصيل هنا:"; }
 const chosen = {};
 function waOpen(msg){ window.location.href = WA + encodeURIComponent(msg); }
+function custHtml(){ return '<span class="opt">بياناتك للطلب (اختياري — سيبها فاضية لو حابب تكمل على واتساب على طول)</span><input class="cname" type="text" placeholder="الاسم" autocomplete="name"><input class="cphone" type="tel" placeholder="رقم" autocomplete="tel" inputmode="tel"><textarea class="caddr" placeholder="العنوان" autocomplete="street-address"></textarea>'; }
+function appendCust(msg, root){
+  const n = root.querySelector(".cname").value.trim(), ph = root.querySelector(".cphone").value.trim(), ad = root.querySelector(".caddr").value.trim();
+  let out = msg.replace("\nوهكتب عنواني بالتفصيل هنا:", "");
+  if(n) out += "\nالاسم: " + n;
+  if(ph) out += "\nرقم: " + ph;
+  if(ad) out += "\nالعنوان: " + ad;
+  if(!n && !ph && !ad) out += "\nوهكتب عنواني بالتفصيل هنا:";
+  return out;
+}
+function wireOrder(btn, formEl, buildMsg){
+  btn.addEventListener("click", function(){
+    if(!formEl.classList.contains("open")){ formEl.classList.add("open"); btn.textContent = "إرسال الطلب على واتساب"; return; }
+    waOpen(appendCust(buildMsg(), formEl));
+  });
+}
 function card(p, key){
   const hasOld = p.old && p.old > p.price;
   const save = hasOld ? p.old - p.price : 0;
@@ -467,10 +489,15 @@ function card(p, key){
   const badges = hasOld ? '<div class="badges"><span class="bdg save">وفّر ' + save + '</span><span class="bdg off">خصم ' + pct + '%</span></div>' : '';
   const oldHtml = hasOld ? '<span class="old">بدل ' + p.old + '</span>' : '';
   const el = document.createElement("div"); el.className = "pcard"; el.id = "p-" + slugOf(p);
-  el.innerHTML = '<div class="pimg"><img loading="lazy" src="' + p.img + '" alt="' + p.name + '">' + badges + '</div><div class="pbody"><div class="pname">' + p.name + '</div>' + (p.desc ? '<div class="pdesc">' + p.desc + '</div>' : '') + '<div class="priceline"><span class="price">' + p.price + ' جنيه</span>' + oldHtml + '</div><div class="sizes">' + p.sizes.map(function(s){ return '<button type="button" data-s="' + s + '">' + s + '</button>'; }).join("") + '</div><div class="hint"></div><button class="order" type="button">اطلب الآن — ' + p.price + ' جنيه</button><button class="share" type="button">مشاركة المنتج</button></div>';
+  el.innerHTML = '<div class="pimg"><img loading="lazy" src="' + p.img + '" alt="' + p.name + '">' + badges + '</div><div class="pbody"><div class="pname">' + p.name + '</div>' + (p.desc ? '<div class="pdesc">' + p.desc + '</div>' : '') + '<div class="priceline"><span class="price">' + p.price + ' جنيه</span>' + oldHtml + '</div><div class="sizes">' + p.sizes.map(function(s){ return '<button type="button" data-s="' + s + '">' + s + '</button>'; }).join("") + '</div><div class="hint"></div><div class="cust">' + custHtml() + '</div><button class="order" type="button">اطلب الآن — ' + p.price + ' جنيه</button><button class="share" type="button">مشاركة المنتج</button></div>';
   const hint = el.querySelector(".hint");
   el.querySelectorAll(".sizes button").forEach(function(b){ b.addEventListener("click", function(){ el.querySelectorAll(".sizes button").forEach(function(x){ x.classList.remove("sel"); }); b.classList.add("sel"); chosen[key] = b.dataset.s; hint.textContent = ""; }); });
-  el.querySelector(".order").addEventListener("click", function(){ if(!chosen[key]){ hint.textContent = "من فضلك اختار المقاس الأول عشان يوصلك في رسالة الواتساب."; return; } waOpen(orderMsg(p, chosen[key])); });
+  const orderBtn = el.querySelector(".order"), custForm = el.querySelector(".cust");
+  orderBtn.addEventListener("click", function(){
+    if(!chosen[key]){ hint.textContent = "من فضلك اختار المقاس الأول عشان يوصلك في رسالة الواتساب."; return; }
+    if(!custForm.classList.contains("open")){ custForm.classList.add("open"); orderBtn.textContent = "إرسال الطلب على واتساب"; return; }
+    waOpen(appendCust(orderMsg(p, chosen[key]), custForm));
+  });
   el.querySelector(".share").addEventListener("click", function(){ shareProduct(p, el.querySelector(".share")); });
   return el;
 }
@@ -513,8 +540,8 @@ function bagCard(p){
   const save = p.old - p.price;
   const pct = Math.round((1 - p.price / p.old) * 100);
   const el = document.createElement("div"); el.className = "pcard"; el.id = "p-" + slugOf(p);
-  el.innerHTML = '<div class="pimg"><img loading="lazy" src="' + p.img + '" alt="' + p.name + '"><div class="badges"><span class="bdg save">وفّر ' + save + '</span><span class="bdg off">خصم ' + pct + '%</span></div></div><div class="pbody"><div class="pname">' + p.name + '</div><div class="pdesc">' + p.desc + '</div><div class="priceline"><span class="price">' + p.price + ' جنيه</span><span class="old">بدل ' + p.old + '</span></div><button class="order" type="button">اطلب الآن — ' + p.price + ' جنيه</button><button class="share" type="button">مشاركة المنتج</button></div>';
-  el.querySelector(".order").addEventListener("click", function(){ waOpen(bagMsg(p)); });
+  el.innerHTML = '<div class="pimg"><img loading="lazy" src="' + p.img + '" alt="' + p.name + '"><div class="badges"><span class="bdg save">وفّر ' + save + '</span><span class="bdg off">خصم ' + pct + '%</span></div></div><div class="pbody"><div class="pname">' + p.name + '</div><div class="pdesc">' + p.desc + '</div><div class="priceline"><span class="price">' + p.price + ' جنيه</span><span class="old">بدل ' + p.old + '</span></div><div class="cust">' + custHtml() + '</div><button class="order" type="button">اطلب الآن — ' + p.price + ' جنيه</button><button class="share" type="button">مشاركة المنتج</button></div>';
+  wireOrder(el.querySelector(".order"), el.querySelector(".cust"), function(){ return bagMsg(p); });
   el.querySelector(".share").addEventListener("click", function(){ shareProduct(p, el.querySelector(".share")); });
   return el;
 }
@@ -526,7 +553,8 @@ SLIPPERS.forEach(function(p,i){ bS.add(new Option(p.name, i)); });
 function fillSizes(sel, sizes){ sel.innerHTML = ""; sizes.forEach(function(s){ sel.add(new Option(s, s)); }); }
 function syncBundle(){ const t = TRACKS[+bT.value], s = SLIPPERS[+bS.value]; bTI.src = t.img; bSI.src = s.img; fillSizes(bTS, t.sizes); fillSizes(bSS, s.sizes); }
 bT.addEventListener("change", syncBundle); bS.addEventListener("change", syncBundle); syncBundle();
-document.getElementById("bOrder").addEventListener("click", function(){ const t = TRACKS[+bT.value], s = SLIPPERS[+bS.value]; waOpen(comboMsg(t, bTS.value, s, bSS.value)); });
+const bCust = document.getElementById("bCust"); bCust.innerHTML = custHtml();
+wireOrder(document.getElementById("bOrder"), bCust, function(){ const t = TRACKS[+bT.value], s = SLIPPERS[+bS.value]; return comboMsg(t, bTS.value, s, bSS.value); });
 // Tagline reveal, word by word
 const tag = document.getElementById("tagline");
 if(tag){
