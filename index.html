@@ -156,6 +156,10 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:12p
 summary{font-size:16px;line-height:24px;font-weight:600;cursor:pointer}
 details p{color:var(--muted);margin-top:8px}
 .proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.shots{columns:3;column-gap:16px}
+.shots figure{break-inside:avoid;margin:0 0 16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.shots img{width:100%;height:auto;display:block}
+.shots figcaption{padding:10px 14px;font-size:14px;color:var(--muted)}
 .final{background:var(--ink);color:#fff;border-radius:24px;padding:48px 32px;text-align:center}
 .final h2{color:#fff}
 .final p{color:#D6D3D1;margin-top:12px}
@@ -168,6 +172,7 @@ footer .soc a{background:var(--surface);border:1px solid var(--line);border-radi
 @media(max-width:720px){
 .hero-grid{grid-template-columns:1fr;gap:32px}
 .cards3,.steps,.proof-grid{grid-template-columns:1fr}
+.shots{columns:2}
 .nav .links{display:none}
 .heading-1{font-size:30px;line-height:36px}
 .heading-2{font-size:30px;line-height:36px}
@@ -329,13 +334,17 @@ html{scroll-behavior:auto}
 
 <section class="reveal">
 <div class="wrap">
-<div class="sec-head"><h2 class="heading-2">آراء عملاء</h2><p class="body-2">كلام حقيقي من رسائل عملاء استلموا فعلا، منقول بالنص من صور الآراء اللي على موقعك.</p></div>
-<div class="proof-grid">
-<div class="card"><p class="body-3">«حاجتك عشرة على عشرة، مافيهاش غلطة، وإن شاء الله مش تكون آخر معاملة»</p><p class="caption-2" style="margin-top:12px">من رسائل العملاء بعد الاستلام</p></div>
-<div class="card"><p class="body-3">«الشبشب خفيف جدا، مش حاسس بيه في المشي»</p><p class="caption-2" style="margin-top:12px">من رسائل العملاء</p></div>
-<div class="card"><p class="body-3">«أحسن خامة جبتها في حياتي، مريح جدا في الرجل»</p><p class="caption-2" style="margin-top:12px">من رسائل العملاء</p></div>
+<div class="sec-head"><h2 class="heading-2">آراء عملاء</h2><p class="body-2">سكرين شوتس حقيقية من رسائل عملاء استلموا فعلا. دوس على أي صورة عشان تكبر وتقراها بنفسك.</p></div>
+<div class="shots">
+<figure><a href="images/reviews/review-1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="images/reviews/review-1.jpg" alt="رسالة عميل بعد استلام الشحنة: حاجتك عشرة على عشرة"></a><figcaption>«حاجتك عشرة على عشرة، مافيهاش غلطة»</figcaption></figure>
+<figure><a href="images/reviews/review-5.jpg" target="_blank" rel="noopener"><img loading="lazy" src="images/reviews/review-5.jpg" alt="عميل رجع يطلب مرة تانية بعد أول أوردر"></a><figcaption>عميل رجع وطلب تاني بعد أول أوردر</figcaption></figure>
+<figure><a href="images/reviews/review-2.jpg" target="_blank" rel="noopener"><img loading="lazy" src="images/reviews/review-2.jpg" alt="رأي عميل: السليبر خفيف جدا"></a><figcaption>«الشبشب خفيف جدا، مش حاسس بيه في المشي»</figcaption></figure>
+<figure><a href="images/reviews/review-3.jpg" target="_blank" rel="noopener"><img loading="lazy" src="images/reviews/review-3.jpg" alt="رسالة عميل بيشكر في خامة السليبر"></a><figcaption>شكر في الخامة بعد الاستلام</figcaption></figure>
+<figure><a href="images/reviews/review-6.jpg" target="_blank" rel="noopener"><img loading="lazy" src="images/reviews/review-6.jpg" alt="رأي عميل: ولا غلطة، تجيبوا من عاصم ستور"></a><figcaption>«ولا غلطة… تجيبوا من عاصم ستور»</figcaption></figure>
+<figure><a href="images/reviews/review-4.jpg" target="_blank" rel="noopener"><img loading="lazy" src="images/reviews/review-4.jpg" alt="صورة سليبر من عميل بعد الاستلام"></a><figcaption>من عميل بعد ما استلم ولبس</figcaption></figure>
+<figure><a href="images/reviews/review-7.jpg" target="_blank" rel="noopener"><img loading="lazy" src="images/reviews/review-7.jpg" alt="رأي عميل في السليبر الكامو الأزرق"></a><figcaption>رأي في الكامو الأزرق</figcaption></figure>
+<figure><a href="images/reviews/review-8.jpg" target="_blank" rel="noopener"><img loading="lazy" src="images/reviews/review-8.jpg" alt="تعليق عميل على تيك توك"></a><figcaption>من تعليقات تيك توك</figcaption></figure>
 </div>
-<p class="body-2" style="margin-top:16px">وعميل رجع بعد أول طلب وطلب تاني: واحد أسود وواحد أبيض، مقاس 43.</p>
 </div>
 </section>
 <section id="faq" class="reveal">
