@@ -218,7 +218,7 @@ html{scroll-behavior:auto}
 <nav class="links" aria-label="أقسام الصفحة">
 <a href="#slippers" aria-current="page">السليبرات</a>
 <a href="#combo">كومبو الشتا</a>
-<a href="#jacket">الجاكيت المبطن</a>
+<a href="#jacket">الجاكيت المبطن</a> <a href="#puffer">البامب</a> <a href="#windbreaker">الويندبريكر</a>
 <a href="#tracks">التراك سوت</a>
 <a href="#tracks1500">ترنج لحد 5XL</a>
 <a href="#tops">توبات ترنج</a>
@@ -294,7 +294,7 @@ html{scroll-behavior:auto}
 </div>
 </div>
 </section>
-<section id="tracks" class="reveal">
+<section id="puffer" class="reveal"> <div class="wrap"> <div class="sec-head"><h2 class="heading-2">جاكيت بامب من غير كابيتشو</h2><p class="body-2">4 ألوان، 1500 جنيه بدل 2000، مقاسات من M لحد 2XL. اطلب على واتساب وعاين قبل ما تدفع الباقي.</p></div> <div class="filters" id="pufferFilters" aria-label="فلترة البامب حسب المقاس"></div> <div class="grid" id="pufferGrid"></div> </div> </section> <section id="windbreaker" class="reveal"> <div class="wrap"> <div class="sec-head"><h2 class="heading-2">ويندبريكر</h2><p class="body-2">5 ألوان، 750 جنيه بدل 850، مقاسات من M لحد 2XL. خامة نايلون تسلان خفيفة ومقاومة للمية. اطلب على واتساب وعاين قبل ما تدفع الباقي.</p></div> <div class="filters" id="windbreakerFilters" aria-label="فلترة الويندبريكر حسب المقاس"></div> <div class="grid" id="windbreakerGrid"></div> </div> </section> <section id="tracks" class="reveal">
 <div class="wrap">
 <div class="sec-head"><h2 class="heading-2">التراك سوت</h2><p class="body-2">12 موديل، 1300 جنيه بدل 1850. خامة غطس مستورد معالج ضد الوبرة والانكماش. مقاسات من S لحد 3XL.</p></div>
 <div class="filters" id="trackFilters" aria-label="فلترة التراك سوت حسب المقاس"></div>
@@ -450,7 +450,7 @@ const JACKETS = [
 {name:"جاكيت مبطن كحلي", price:1600, old:2000, sizes:["S","M","L","XL","2XL","3XL","4XL","5XL"], desc:"جاكيت مبطن وتقيل ومقاوم للمطر، سوستة كاملة بهودي", img:IMG+"jacket-navy.jpg"},
 {name:"جاكيت مبطن أسود", price:1600, old:2000, sizes:["S","M","L","XL","2XL","3XL","4XL","5XL"], desc:"جاكيت مبطن وتقيل ومقاوم للمطر، سوستة كاملة بهودي", img:IMG+"jacket-black.jpg"}
 ];
-const TOPS = [
+const PUFFERS = [ {name:"جاكيت بامب بيج", price:1500, old:2000, sizes:["M","L","XL","2XL"], desc:"جاكيت بامب مبطن من غير كابيتشو", img:IMG+"puffer-beige.jpg"}, {name:"جاكيت بامب أسود", price:1500, old:2000, sizes:["M","L","XL","2XL"], desc:"جاكيت بامب مبطن من غير كابيتشو", img:IMG+"puffer-black.jpg"}, {name:"جاكيت بامب رمادي", price:1500, old:2000, sizes:["M","L","XL","2XL"], desc:"جاكيت بامب مبطن من غير كابيتشو", img:IMG+"puffer-grey.jpg"}, {name:"جاكيت بامب زيتوني", price:1500, old:2000, sizes:["M","L","XL","2XL"], desc:"جاكيت بامب مبطن من غير كابيتشو", img:IMG+"puffer-olive.jpg"} ]; const WINDBREAKERS = [ {name:"ويندبريكر أزرق × أسود", price:750, old:850, sizes:["M","L","XL","2XL"], desc:"ويندبريكر بكابيتشو، نايلون تسلان خفيف ومقاوم للمية", img:IMG+"windbreaker-blue-black.jpg"}, {name:"ويندبريكر رمادي × أسود", price:750, old:850, sizes:["M","L","XL","2XL"], desc:"ويندبريكر بكابيتشو، نايلون تسلان خفيف ومقاوم للمية", img:IMG+"windbreaker-grey-black.jpg"}, {name:"ويندبريكر بيبي بلو × أسود", price:750, old:850, sizes:["M","L","XL","2XL"], desc:"ويندبريكر بكابيتشو، نايلون تسلان خفيف ومقاوم للمية", img:IMG+"windbreaker-lightblue-black.jpg"}, {name:"ويندبريكر أحمر × رمادي", price:750, old:850, sizes:["M","L","XL","2XL"], desc:"ويندبريكر بكابيتشو، نايلون تسلان خفيف ومقاوم للمية", img:IMG+"windbreaker-red-grey.jpg"}, {name:"ويندبريكر أصفر × رمادي", price:750, old:850, sizes:["M","L","XL","2XL"], desc:"ويندبريكر بكابيتشو، نايلون تسلان خفيف ومقاوم للمية", img:IMG+"windbreaker-yellow-grey.jpg"} ]; const TOPS = [
 {name:"توب ترنج أزرق × أبيض، نص سوستة", price:750, old:850, sizes:["S","M","L","XL","2XL","3XL"], desc:"توب ترنج نص سوستة بس", img:IMG+"tops/top-blue.jpg"},
 {name:"توب ترنج أصفر × أسود، نص سوستة", price:750, old:850, sizes:["S","M","L","XL","2XL","3XL"], desc:"توب ترنج نص سوستة بس", img:IMG+"tops/top-yellow.jpg"},
 {name:"توب ترنج كحلي × أبيض، نص سوستة", price:750, old:850, sizes:["S","M","L","XL","2XL","3XL"], desc:"توب ترنج نص سوستة بس", img:IMG+"tops/top-navy.jpg"}
@@ -542,12 +542,14 @@ function shareProduct(p, btn){
   fallbackCopy(link); done();
 }
 function fallbackCopy(text){ var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(e){} document.body.removeChild(ta); }
-const tg = document.getElementById("trackGrid"), sg = document.getElementById("slipGrid"), pg = document.getElementById("topGrid"), t1500g = document.getElementById("track1500Grid"), jg = document.getElementById("jacketGrid");
+const tg = document.getElementById("trackGrid"), sg = document.getElementById("slipGrid"), pg = document.getElementById("topGrid"), t1500g = document.getElementById("track1500Grid"), jg = document.getElementById("jacketGrid"), pug = document.getElementById("pufferGrid"), wg = document.getElementById("windbreakerGrid");
 TRACKS.forEach(function(p,i){ tg.appendChild(card(p, "t" + i)); });
 SLIPPERS.forEach(function(p,i){ sg.appendChild(card(p, "s" + i)); });
 TOPS.forEach(function(p,i){ pg.appendChild(card(p, "p" + i)); });
 TRACKS1500.forEach(function(p,i){ t1500g.appendChild(card(p, "u" + i)); });
 JACKETS.forEach(function(p,i){ jg.appendChild(card(p, "j" + i)); });
+PUFFERS.forEach(function(p,i){ pug.appendChild(card(p, "pu" + i)); });
+WINDBREAKERS.forEach(function(p,i){ wg.appendChild(card(p, "w" + i)); });
 function addFilters(barId, gridId, products, sizes){
   const bar = document.getElementById(barId), grid = document.getElementById(gridId);
   ["الكل"].concat(sizes).forEach(function(s){
@@ -569,6 +571,8 @@ addFilters("trackFilters", "trackGrid", TRACKS, ["S","M","L","XL","2XL","3XL"]);
 addFilters("topFilters", "topGrid", TOPS, ["S","M","L","XL","2XL","3XL"]);
 addFilters("track1500Filters", "track1500Grid", TRACKS1500, ["S","M","L","XL","2XL","3XL","4XL","5XL"]);
 addFilters("jacketFilters", "jacketGrid", JACKETS, ["S","M","L","XL","2XL","3XL","4XL","5XL"]);
+addFilters("pufferFilters", "pufferGrid", PUFFERS, ["M","L","XL","2XL"]);
+addFilters("windbreakerFilters", "windbreakerGrid", WINDBREAKERS, ["M","L","XL","2XL"]);
 function bagCard(p){
   const save = p.old - p.price;
   const pct = Math.round((1 - p.price / p.old) * 100);
